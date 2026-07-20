@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yuvaanraj Saravanan — AI Engineer</title>
+<meta name="description" content="AI Engineer in Melaka, Malaysia. Production LLM extraction pipelines, forecasting systems, and human-aligned model evaluation. Yonsei CS. TOPIK Level 6.">
+<meta name="color-scheme" content="light">
+<meta property="og:title" content="Yuvaanraj Saravanan — AI Engineer">
+<meta property="og:description" content="I build AI systems that get graded on outcomes, not metrics.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23171A2B'/><text x='50' y='68' font-size='54' font-family='monospace' fill='%23F2F3F7' text-anchor='middle'>Y</text></svg>">
+<style>
+:root{
+  --ink:#171A2B;
+  --paper:#EFF1F6;
+  --card:#FFFFFF;
+  --muted:#666C85;
+  --line:#D6DAE6;
+  --signal:#5B4BFF;
+  --human:#E0A32E;
+  --maxw:1080px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Source Serif 4",Georgia,serif;font-size:17px;line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,.display{font-family:"Bricolage Grotesque","Helvetica Neue",sans-serif;font-weight:800;letter-spacing:-.025em;line-height:1.02;margin:0}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}
+a{color:inherit}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(239,241,246,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px;height:60px}
+.nav .who{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1rem;letter-spacing:-.02em;text-decoration:none}
+.nav nav{margin-left:auto;display:flex;gap:22px}
+.nav nav a{text-decoration:none;color:var(--muted);border-bottom:1px solid transparent;padding-bottom:2px}
+.nav nav a:hover,.nav nav a:focus-visible{color:var(--ink);border-color:var(--signal)}
+@media(max-width:720px){.nav nav{display:none}}
+
+/* hero */
+.hero{padding:86px 0 64px}
+.eyebrow{color:var(--muted);display:flex;align-items:center;gap:10px;margin-bottom:26px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--signal);box-shadow:0 0 0 4px rgba(91,75,255,.16)}
+h1{font-size:clamp(2.5rem,6.6vw,4.7rem)}
+h1 em{font-style:normal;color:var(--signal)}
+.lede{max-width:56ch;margin-top:26px;font-size:1.12rem;color:#2C3149}
+.hero-grid{display:grid;grid-template-columns:1.55fr .95fr;gap:56px;align-items:end}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr;gap:38px}}
+.facts{border:1px solid var(--line);background:var(--card);border-radius:2px}
+.facts div{display:flex;justify-content:space-between;gap:14px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:.9rem}
+.facts div:last-child{border-bottom:0}
+.facts span:first-child{color:var(--muted);font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.09em;text-transform:uppercase;padding-top:4px}
+.facts span:last-child{text-align:right;font-weight:600}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.btn{display:inline-block;text-decoration:none;padding:11px 20px;border:1px solid var(--ink);border-radius:2px;font-family:"IBM Plex Mono",monospace;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;transition:.16s}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn:hover{background:var(--signal);border-color:var(--signal);color:#fff}
+
+/* sections */
+section{padding:76px 0;border-top:1px solid var(--line)}
+.sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:12px}
+.sec-head .mono{color:var(--signal)}
+h2{font-size:clamp(1.7rem,3.4vw,2.5rem)}
+.sec-sub{color:var(--muted);max-width:60ch;margin:14px 0 42px}
+
+/* signature: alignment meter */
+.meter{background:var(--card);border:1px solid var(--line);border-radius:2px;padding:34px 30px}
+.bar-row{margin-bottom:30px}
+.bar-row:last-of-type{margin-bottom:0}
+.bar-label{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin-bottom:9px}
+.bar-label b{font-family:"Bricolage Grotesque",sans-serif;font-weight:600;font-size:1rem;letter-spacing:-.01em}
+.bar-label .val{font-family:"IBM Plex Mono",monospace;font-size:1.5rem;font-weight:500;letter-spacing:-.03em}
+.track{height:14px;background:#E4E7F0;border-radius:1px;overflow:hidden}
+.fill{height:100%;width:0;transition:width 1.5s cubic-bezier(.19,1,.22,1)}
+.fill.a{background:var(--signal)}
+.fill.b{background:var(--human)}
+.meter-note{margin-top:26px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
+
+/* work */
+.job-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;margin-bottom:8px}
+.job-head h3{font-size:1.3rem}
+.job-head .mono{color:var(--muted)}
+.sys{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--line);border:1px solid var(--line);margin-top:34px}
+@media(max-width:860px){.sys{grid-template-columns:1fr}}
+.sys article{background:var(--card);padding:28px 24px;display:flex;flex-direction:column}
+.sys h4{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.08rem;margin:10px 0 12px;letter-spacing:-.02em}
+.sys p{margin:0;font-size:.97rem}
+.sys .idx{color:var(--signal)}
+.outcome{margin-top:auto;padding-top:20px;font-family:"IBM Plex Mono",monospace;font-size:.72rem;line-height:1.7;letter-spacing:.03em;text-transform:none;color:var(--ink);border-top:1px solid var(--line);margin-top:22px}
+.rigor{margin-top:26px;padding:18px 22px;border-left:3px solid var(--signal);background:var(--card);font-size:.97rem}
+
+/* projects */
+.proj{border-top:1px solid var(--line);padding:30px 0;display:grid;grid-template-columns:200px 1fr;gap:32px}
+@media(max-width:760px){.proj{grid-template-columns:1fr;gap:12px}}
+.proj:first-of-type{border-top:0}
+.proj .meta .mono{color:var(--muted);display:block;margin-top:6px}
+.proj h3{font-size:1.22rem;margin-bottom:10px}
+.proj ul{margin:0;padding-left:18px}
+.proj li{margin-bottom:6px}
+.tagline{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tag{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.05em;padding:4px 9px;border:1px solid var(--line);background:var(--card);border-radius:2px;color:var(--muted)}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--line);border:1px solid var(--line)}
+@media(max-width:860px){.skills{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.skills{grid-template-columns:1fr}}
+.skills div{background:var(--card);padding:22px 20px}
+.skills h4{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--signal);margin:0 0 12px;font-weight:500}
+.skills ul{margin:0;padding:0;list-style:none;font-size:.93rem}
+.skills li{padding:3px 0;color:#2C3149}
+
+/* two-col */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:52px}
+@media(max-width:760px){.two{grid-template-columns:1fr;gap:38px}}
+.row{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:.96rem}
+.row:last-child{border-bottom:0}
+.row b{font-weight:600}
+.row .r{color:var(--muted);text-align:right;font-size:.9rem}
+
+/* contact */
+.contact{background:var(--ink);color:var(--paper);border-top:0}
+.contact h2{color:#fff}
+.contact .sec-head .mono{color:var(--human)}
+.contact .sec-sub{color:#A9AFC4}
+.links{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:#2A2E44;border:1px solid #2A2E44;margin-top:34px}
+@media(max-width:760px){.links{grid-template-columns:1fr}}
+.links a{background:var(--ink);padding:24px 22px;text-decoration:none;display:block;transition:.16s}
+.links a:hover,.links a:focus-visible{background:#212540}
+.links .k{font-family:"IBM Plex Mono",monospace;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--human)}
+.links .v{font-family:"Bricolage Grotesque",sans-serif;font-weight:600;font-size:1rem;margin-top:8px;word-break:break-word}
+footer{padding:34px 0;color:var(--muted);font-size:.84rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s cubic-bezier(.19,1,.22,1)}
+.reveal.in{opacity:1;transform:none}
+:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="who" href="#top">Yuvaanraj Saravanan</a>
+    <nav>
+      <a href="#work">Work</a>
+      <a href="#research">Research</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<div class="hero wrap">
+  <div class="hero-grid">
+    <div>
+      <p class="eyebrow mono"><span class="dot"></span> AI Engineer · Melaka, Malaysia · Open to roles</p>
+      <h1>I build AI systems that get graded on <em>outcomes</em>, not metrics.</h1>
+      <p class="lede">Three production AI/ML systems shipped in industrial QA, utility billing, and procurement forecasting. Before that, a research pipeline that measured how closely multimodal LLMs actually agree with human judgement — and found the traditional scores were nowhere close.</p>
+      <div class="cta-row">
+        <a class="btn solid" href="#work">See the work</a>
+        <a class="btn" href="mailto:yuvaan2003@gmail.com">Email me</a>
+      </div>
+    </div>
+    <div class="facts">
+      <div><span>Role</span><span>AI Engineer, Maruwa (Malaysia)</span></div>
+      <div><span>Degree</span><span>B.Sc. Computer Science, Yonsei University</span></div>
+      <div><span>Korean</span><span>TOPIK Level 6 — highest</span></div>
+      <div><span>Also</span><span>English · Malay · Tamil</span></div>
+      <div><span>Focus</span><span>LLM pipelines · Evaluation · Forecasting</span></div>
+    </div>
+  </div>
+</div>
+
+<section id="alignment">
+  <div class="wrap">
+    <div class="sec-head"><span class="mono">The finding</span></div>
+    <h2>A multimodal LLM judged image quality the way people do. The standard metrics didn't.</h2>
+    <p class="sec-sub">From my thesis research: 1,500 AI-generated images, 5 generative models, 3,000+ human preference votes from ~100 people. Agreement with human preference, measured by Spearman correlation and alignment scoring.</p>
+
+    <div class="meter reveal">
+      <div class="bar-row">
+        <div class="bar-label"><b>Multimodal LLM judge — Gemini 3 Pro</b><span class="val">71.7%</span></div>
+        <div class="track"><div class="fill a" data-w="71.7"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label"><b>No-reference IQA — MANIQA, MUSIQ, CLIP-IQA+</b><span class="val">13–16%</span></div>
+        <div class="track"><div class="fill b" data-w="16"></div></div>
+      </div>
+      <p class="meter-note">The same analysis surfaced a systematic self-preference: models rated Gemini-generated images <strong>19.7%</strong> more favourably than a neutral judge would. Finding the bias mattered more than the headline number — an evaluator you can't audit isn't an evaluator.</p>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head"><span class="mono">Production</span></div>
+    <h2>Three systems, live in a manufacturing business</h2>
+    <p class="sec-sub">Designed, built, and deployed end to end — Python, GPT-4o, ElasticNet, SQL Server. Details below are described at a level that respects my employer's confidentiality.</p>
+
+    <div class="job-head">
+      <h3>AI Engineer — Maruwa (Malaysia) Sdn Bhd</h3>
+      <span class="mono">May 2026 – Present</span>
+    </div>
+
+    <div class="sys">
+      <article class="reveal">
+        <span class="mono idx">System 01</span>
+        <h4>Industrial QA analyst</h4>
+        <p>A GPT-4o extraction pipeline that reads raw inspection PDFs into schema-validated records, then runs deterministic PASS/FAIL evaluation against spec. It started as a RAG chat layer; evaluation showed rule-based logic was more reliable for compliance-critical judgements, so the chat layer was cut.</p>
+        <p class="outcome">→ Manual QA review load reduced substantially<br>→ OCR via LlamaParse, schemas via Zod</p>
+      </article>
+      <article class="reveal">
+        <span class="mono idx">System 02</span>
+        <h4>Utility bill intelligence</h4>
+        <p>Extracts structured line items from electricity bills, reconciles them automatically against expected charges, and raises rule-based alerts on abnormal usage — consumption spikes, dead meters, missing billing cycles — before anyone spots them by hand.</p>
+        <p class="outcome">→ Manual key-in eliminated<br>→ GPT-4o + LlamaParse extraction</p>
+      </article>
+      <article class="reveal">
+        <span class="mono idx">System 03</span>
+        <h4>Commodity buy-size forecasting</h4>
+        <p>ElasticNet, selected over XGBoost and LightGBM after walk-forward comparison, feeding a mean-reversion buy rule with an ML agreement-conviction overlay. Validated with leakage-safe walk-forward testing and graded by simulated procurement cost rather than RMSE — because RMSE doesn't tell you what you actually paid.</p>
+        <p class="outcome">→ Lower simulated cost across a multi-year backtest<br>→ Model choice justified by cost, not fit</p>
+      </article>
+    </div>
+
+    <p class="rigor"><strong>The same discipline across all three:</strong> parameterized queries throughout, audit logging on every automated decision, and rate-limited LLM calls so cost and blast radius stay bounded at production scale.</p>
+  </div>
+</section>
+
+<section id="research">
+  <div class="wrap">
+    <div class="sec-head"><span class="mono">Research &amp; projects</span></div>
+    <h2>Where the habits came from</h2>
+    <p class="sec-sub">Academic and personal work at Yonsei University, Seoul.</p>
+
+    <div class="proj reveal">
+      <div class="meta">
+        <span class="mono">Team Lead</span>
+        <span class="mono">Aug – Dec 2025</span>
+      </div>
+      <div>
+        <h3>Human-Aligned Evaluation of AI-Generated Images</h3>
+        <ul>
+          <li>End-to-end evaluation pipeline across 1,500 images from 5 generative models, built from 300 curated prompts spanning distinct semantic and visual domains.</li>
+          <li>Integrated no-reference IQA models (MANIQA, MUSIQ, CLIP-IQA+) with PyTorch and PyIQA for automated scoring.</li>
+          <li>Built the human-preference collection platform myself — Nuxt.js, FastAPI, Cloudflare R2, Neon DB — and gathered 3,000+ votes from around 100 participants.</li>
+          <li>Ran multimodal LLM evaluation with structured prompting and automated output parsing, then compared everything against human preference using Spearman correlation.</li>
+          <li>Led the team, the methodology, and the bias analysis that surfaced systematic model self-preference.</li>
+        </ul>
+        <div class="tagline"><span class="tag">PyTorch</span><span class="tag">PyIQA</span><span class="tag">FastAPI</span><span class="tag">Nuxt.js</span><span class="tag">Neon DB</span><span class="tag">Multimodal LLMs</span></div>
+      </div>
+    </div>
+
+    <div class="proj reveal">
+      <div class="meta">
+        <span class="mono">Developer</span>
+        <span class="mono">Mar – Jun 2023</span>
+      </div>
+      <div>
+        <h3>Low-floor bus navigation for disabled riders</h3>
+        <ul>
+          <li>A routing app for mobility-impaired users in Seoul that returns only journeys where every bus segment is low-floor accessible — something existing map services couldn't do.</li>
+          <li>Custom route-filtering algorithm over live data from the Geolocation, Kakao Maps, and ODsay public transport APIs.</li>
+          <li>Geospatial querying to surface accessible stops within a 500 m radius, plus real-time vehicle tracking.</li>
+          <li>Accessibility-first interface: font scaling and contrast tuning for elderly and disabled riders. Node.js and Express on AWS EC2.</li>
+        </ul>
+        <div class="tagline"><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">AWS EC2</span><span class="tag">Geospatial</span><span class="tag">Accessibility</span></div>
+      </div>
+    </div>
+
+    <div class="proj reveal">
+      <div class="meta">
+        <span class="mono">Developer</span>
+        <span class="mono">Mar – Jun 2025</span>
+      </div>
+      <div>
+        <h3>Q-learning agent for sequential decision-making</h3>
+        <ul>
+          <li>Reinforcement learning agent solving a sequential decision problem in a simulated environment, with the Q-table update built on Bellman equations.</li>
+          <li>Tuned learning rate, discount factor, and ε-greedy exploration to balance exploration against exploitation; evaluated convergence and policy stability across episodes.</li>
+          <li>Python, NumPy, Jupyter, with training progress visualised in Matplotlib.</li>
+        </ul>
+        <div class="tagline"><span class="tag">Reinforcement Learning</span><span class="tag">NumPy</span><span class="tag">Matplotlib</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head"><span class="mono">Toolkit</span></div>
+    <h2>What I reach for</h2>
+    <p class="sec-sub">Grouped by what I actually use them for, not by how impressive the list looks.</p>
+    <div class="skills">
+      <div>
+        <h4>Languages</h4>
+        <ul><li>Python</li><li>JavaScript</li><li>Node.js</li><li>C, C++</li><li>SQL</li></ul>
+      </div>
+      <div>
+        <h4>AI &amp; ML</h4>
+        <ul><li>Multimodal LLMs</li><li>Structured extraction</li><li>RAG</li><li>PyTorch · TensorFlow</li><li>Computer vision</li><li>Reinforcement learning</li><li>Forecasting models</li><li>OCR parsing</li></ul>
+      </div>
+      <div>
+        <h4>Data &amp; cloud</h4>
+        <ul><li>SQL Server · MySQL</li><li>Neon DB</li><li>AWS EC2</li><li>Cloudflare R2</li><li>NumPy · Matplotlib</li><li>Jupyter</li></ul>
+      </div>
+      <div>
+        <h4>Web &amp; APIs</h4>
+        <ul><li>FastAPI</li><li>Nuxt.js</li><li>Express · Pug</li><li>API integration</li><li>Mapping &amp; geolocation APIs</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="background">
+  <div class="wrap">
+    <div class="sec-head"><span class="mono">Background</span></div>
+    <h2>Education &amp; recognition</h2>
+    <div class="two" style="margin-top:38px">
+      <div>
+        <h4 class="mono" style="color:var(--signal);margin:0 0 10px">Education</h4>
+        <div class="row"><b>B.Sc. Computer Science<br>Yonsei University, Seoul</b><span class="r">2022 – 2026<br>CGPA 3.56</span></div>
+        <div class="row"><b>Korean Language &amp; Foundation in Engineering<br>Seoul National University</b><span class="r">2021 – 2022</span></div>
+        <div class="row"><b>Sijil Pelajaran Malaysia — Science<br>SMK Munshi Abdullah</b><span class="r">11 A+</span></div>
+      </div>
+      <div>
+        <h4 class="mono" style="color:var(--signal);margin:0 0 10px">Recognition</h4>
+        <div class="row"><b>JPA Malaysia Scholarship</b><span class="r">Full undergraduate</span></div>
+        <div class="row"><b>CS Merit-Based Scholarship</b><span class="r">Yonsei University</span></div>
+        <div class="row"><b>SPM National Scholar Award</b><span class="r">11 A+</span></div>
+        <div class="row"><b>National Robotics Competition</b><span class="r">3rd place</span></div>
+        <div class="row"><b>Founder, Youth Unhinged Podcast</b><span class="r">Side project</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="sec-head"><span class="mono">Contact</span></div>
+    <h2>Open to AI, ML, data science and software engineering roles.</h2>
+    <p class="sec-sub">Based in Melaka, Malaysia. Comfortable working in English or Korean. Happy to talk through any of the systems above in more detail.</p>
+    <div class="links">
+      <a href="mailto:yuvaan2003@gmail.com"><span class="k">Email</span><span class="v">yuvaan2003@gmail.com</span></a>
+      <a href="https://www.linkedin.com/in/yuvaanraj-saravanan" target="_blank" rel="noopener noreferrer"><span class="k">LinkedIn</span><span class="v">Connect →</span></a>
+      <a href="https://github.com/2022148041" target="_blank" rel="noopener noreferrer"><span class="k">GitHub</span><span class="v">@2022148041 →</span></a>
+    </div>
+    <footer>
+      <span>© <span id="yr">2026</span> Yuvaanraj Saravanan</span>
+      <span class="mono">Melaka · Seoul</span>
+    </footer>
+  </div>
+</section>
+
+</main>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function fillBars(root){
+  root.querySelectorAll('.fill').forEach(function(el){
+    el.style.width = Math.max(0, Math.min(100, parseFloat(el.dataset.w) || 0)) + '%';
+  });
+}
+
+if (reduce || !('IntersectionObserver' in window)) {
+  document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  fillBars(document);
+} else {
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in');
+      fillBars(e.target);
+      io.unobserve(e.target);
+    });
+  }, { threshold: 0.25 });
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+}
+</script>
+</body>
+</html>
