@@ -225,10 +225,11 @@ footer{padding:34px 0;color:var(--muted);font-size:.84rem;display:flex;justify-c
       </article>
       <article class="reveal">
         <span class="mono idx">System 02</span>
-        <h4>Pressing buyoff monitor</h4>
-        <p>A real-time shop-floor dashboard that decides which ceramic pressing lots must be held for an operator sign-off — on material-lot changeover, tooling change, a spec shift at a powder-lot boundary, a prior failed lot, or an operator-flagged unstable machine.</p>
-        <p>Reads the live production database strictly read-only and writes every operator decision to a separate database, so an analytics tool can never corrupt the system of record. Held lots carry forward across date rollovers until someone actually decides them, and decisions are written back against the lot's own production date rather than today's.</p>
-        <p class="outcome">Python · Streamlit · SQL Server<br>Read-only source, isolated write path<br>→ Nothing quietly falls off the queue overnight</p>
+        <h4>Real-time process analytics platform</h4>
+        <p>A live analytics service over a production SQL Server. Each manufactured unit is compared against its predecessor within its own equipment group to derive change-point signals, downstream quality measurements are joined back to the unit that produced them, and the result is served as a multi-view operator dashboard. Strictly read-only on the system of record, every write isolated to a separate database, with snapshot backfill and idempotent deduplication so a missed day leaves no hole in the history.</p>
+        <p>The decision thresholds are fitted, not chosen. I calibrated them against a month of human-labelled outcomes, and the calibration exposed a flaw in the metric itself: classification keyed on a single extreme reading, so one localised anomaly scored like a systemically bad unit. Replacing it with an aggregate-magnitude gate — one that can only ever downgrade a classification, never promote it — cut false flags by roughly 60% across ~3,300 units. Regression tests pin the calibration to the labelled set so it cannot drift silently.</p>
+        <p>Above the signal layer, an LLM writes the daily plain-language summary for each machine, grounded strictly in computed evidence with claim-and-store semantics so every run is idempotent and auditable. Statistical verdicts use an exact one-sided binomial test gated on significance <em>and</em> effect size, so a thin sample cannot manufacture an alarm, and charts use outlier-robust axes that keep a single extreme point from distorting a fitted trend.</p>
+        <p class="outcome">Python · pandas · Streamlit · Altair · SQL Server · LLM summarisation<br>Calibrated thresholds · idempotent pipelines · grounded AI output<br>→ Every verdict traceable from raw record to plain-language summary</p>
       </article>
       <article class="reveal">
         <span class="mono idx">System 03</span>
@@ -240,7 +241,7 @@ footer{padding:34px 0;color:var(--muted);font-size:.84rem;display:flex;justify-c
       <article class="reveal">
         <span class="mono idx">System 04</span>
         <h4>Monthly buy-size decision</h4>
-        <p>A procurement tool, not a price oracle. Each month it answers one question — buy more, buy less, or normal — for a chemical feedstock. Feature engineering pushed into SQL as a date spine with lags, rolling windows, spreads and volatility; an ElasticNet chosen over XGBoost and LightGBM on walk-forward comparison.</p>
+        <p>A procurement tool, not a price oracle. Each month it answers one question — buy more, buy less, or normal — for a purchased commodity input. Feature engineering pushed into SQL as a date spine with lags, rolling windows, spreads and volatility; an ElasticNet chosen over XGBoost and LightGBM on walk-forward comparison.</p>
         <p>The shipped rule is trailing-median mean reversion, with the ML forecast layered on as a conviction overlay that can reinforce or veto the call but never flip it. Every candidate rule is graded by simulated money spent under asymmetric holding and stockout costs — not RMSE, which tells a buyer nothing about what they paid. The pure forecast-driven rule lost money in backtest, and I shipped the finding rather than the model.</p>
         <p class="outcome">Python · ElasticNet · T-SQL · Streamlit<br>Leakage-safe walk-forward · cost-graded backtest<br>→ Model selection justified by spend, not fit</p>
       </article>
